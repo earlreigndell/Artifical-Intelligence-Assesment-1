@@ -75,6 +75,8 @@ def reference_label(item):
     """Unhealthy if >= 30% of the reference intake for at least 2 nutrients."""
     flags = 0
 
+    if item["calories"] >= 600:        # 30% of 2000 kcal
+        flags += 1
     if item["total_fat"] >= 21:        # 30% of 70 g
         flags += 1
     if item["saturated_fat"] >= 6:     # 30% of 20 g
